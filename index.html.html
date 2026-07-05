@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CASE FLASH BATTLE</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+    <!-- Шапка -->
+    <header class="header">
+        <div class="logo">
+            <h1>⚡ CASE FLASH BATTLE</h1>
+            <span>Открывай кейсы с молниеносной удачей</span>
+        </div>
+        <div class="header-right">
+            <div class="balance">💰 Баланс: <span id="balance">1000</span>$</div>
+            <button class="profile-btn" onclick="openProfile()">👤 Профиль</button>
+        </div>
+    </header>
+
+    <!-- Основное меню -->
+    <nav class="main-nav">
+        <button class="nav-btn active" data-tab="cases">📦 Кейсы</button>
+        <button class="nav-btn" data-tab="upgrade">⬆ Апгрейд</button>
+        <button class="nav-btn" data-tab="inventory">🎒 Инвентарь</button>
+    </nav>
+
+    <!-- Контент -->
+    <div class="content">
+
+        <!-- Вкладка Кейсы -->
+        <div id="tab-cases" class="tab-content active">
+            <div class="cases-grid" id="casesGrid">
+                <!-- Кейсы будут добавлены через JS -->
+            </div>
+        </div>
+
+        <!-- Вкладка Апгрейд -->
+        <div id="tab-upgrade" class="tab-content">
+            <div class="upgrade-container">
+                <h2>⬆ Апгрейд скинов</h2>
+                <p>Выберите 5 скинов одного качества для апгрейда до более редкого</p>
+                <div class="upgrade-slots" id="upgradeSlots">
+                    <div class="upgrade-slot" data-slot="0">Пустой слот</div>
+                    <div class="upgrade-slot" data-slot="1">Пустой слот</div>
+                    <div class="upgrade-slot" data-slot="2">Пустой слот</div>
+                    <div class="upgrade-slot" data-slot="3">Пустой слот</div>
+                    <div class="upgrade-slot" data-slot="4">Пустой слот</div>
+                </div>
+                <button class="upgrade-btn" onclick="performUpgrade()">⬆ Апгрейднуть</button>
+                <div id="upgradeResult"></div>
+            </div>
+        </div>
+
+        <!-- Вкладка Инвентарь -->
+        <div id="tab-inventory" class="tab-content">
+            <div class="inventory-header">
+                <h2>🎒 Мой инвентарь</h2>
+                <button class="clear-inv-btn" onclick="clearInventory()">🗑 Очистить</button>
+            </div>
+            <div class="inventory-grid" id="inventoryGrid">
+                <!-- Инвентарь будет добавлен через JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно профиля -->
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeProfile()">&times;</span>
+            <h2>👤 Профиль</h2>
+            <div class="profile-stats">
+                <p>💰 Баланс: <span id="profileBalance">1000</span>$</p>
+                <p>📦 Открыто кейсов: <span id="profileOpened">0</span></p>
+                <p>⭐ Редких предметов: <span id="profileRare">0</span></p>
+                <p>🏆 Общая ценность: <span id="profileValue">0</span>$</p>
+            </div>
+            <button class="add-money-btn" onclick="addMoney()">➕ Добавить 100$</button>
+        </div>
+    </div>
+
+    <!-- Модальное окно открытия кейса -->
+    <div id="caseModal" class="modal">
+        <div class="modal-content case-modal">
+            <span class="close" onclick="closeCaseModal()">&times;</span>
+            <h2>🎰 Открытие кейса</h2>
+            <div class="case-opening">
+                <div class="case-preview" id="casePreview">
+                    <div class="case-item-reveal" id="caseReveal">
+                        <div class="item-card">🎁</div>
+                    </div>
+                </div>
+                <button class="open-case-btn" onclick="openCase()">🔓 Открыть</button>
+                <p class="case-price" id="casePrice">Цена: 50$</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
